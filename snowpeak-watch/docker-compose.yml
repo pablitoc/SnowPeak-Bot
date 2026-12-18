@@ -1,0 +1,29 @@
+name: snowpeak-watch
+
+services:
+  snowpeak-watch:
+    build: .
+    image: snowpeak-watch:latest
+    container_name: snowpeak-watch
+    restart: unless-stopped
+    # Time between SIGTERM and SIGKILL. The watcher uses it to post its
+    # "going offline" message to every Discord destination.
+    stop_grace_period: 30s
+    env_file: .env
+    environment:
+      STATE_FILE: /data/snowpeak_state.json
+      # Feature flag: price-drop alerts are ON for campsabado only (off by default).
+      # Set here rather than in .env so it can't be lost when .env is recreated;
+      # values here override .env.
+      CAMPSABADO_NOTIFY_PRICE_DROP: "1"
+    volumes:
+      - snowpeak-state:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+volumes:
+  snowpeak-state:
+    name: snowpeak-watch-state

@@ -1,0 +1,17 @@
+# Secrets: Discord webhook URLs and affiliate IDs live only in .env
+.env
+.env.*
+!.env.example
+
+# Runtime state
+*.json.tmp
+*.running
+snowpeak_state.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local agent notes (kept out of the repo)
+CLAUDE.md

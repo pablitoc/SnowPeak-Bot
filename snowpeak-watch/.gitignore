@@ -1,0 +1,6 @@
+.env
+snowpeak_state.json
+snowpeak_state.json.tmp
+*.json.tmp
+__pycache__/
+*.pyc
